@@ -9,9 +9,8 @@ test: deps lint
 
 install: lint
 	rm -rf dist || true
-	uv build
-	uv pip install --upgrade dist/*.whl
-	uv run --active glview --version
+	uv tool install --force .
+	glview --version
 
 macos-app:
 	uv run --active python -m glview.glview --create-macos-app
